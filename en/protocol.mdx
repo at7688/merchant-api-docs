@@ -192,7 +192,7 @@ A `BET_NOT_FOUND` item in `/bet_rec/query` must not trigger an automatic refund.
 
 | Endpoint | Limit |
 |---|---|
-| `/bet_rec/list`, `/jp_rec/list`, `/bet_report/list`, `/scratch_card_rec/list` | 10 per merchant per minute |
+| `/bet_rec/list`, `/jp_rec/list`, `/bet_report/list`, `/scratch_card_rec/list`, `/tournament_rec/list` | 10 per merchant per minute |
 | Other endpoints | Not rate limited |
 
 Exceeding the limit returns `TOO_MANY_REQUESTS`.
@@ -204,7 +204,7 @@ Exceeding the limit returns `TOO_MANY_REQUESTS`.
 | Bets (`/bet_rec/list`, `/bet_rec/query`) | 60 days. Expired bets are removed: `/bet_rec/list` returns an empty list, `/bet_rec/query` returns `BET_NOT_FOUND` for that row |
 | Aggregates (`/bet_report/list`) | 60 days. An earlier window returns an empty list (`code` is `OK`, `row_count` is 0) |
 | Transfers (`/transfer/list`) | 60 days |
-| JP (`/jp_rec/list`), scratch cards (`/scratch_card_rec/list`), granted-spin records (`/free_round/list`) | No fixed limit; not currently pruned |
+| JP (`/jp_rec/list`), scratch cards (`/scratch_card_rec/list`), tournaments (`/tournament_rec/list`), granted-spin records (`/free_round/list`) | No fixed limit; not currently pruned |
 | Merchant-side `sn` de-duplication records | At least 90 days |
 | Granted spins with no `expire_at` | 30 days from the grant |
 

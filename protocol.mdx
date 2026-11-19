@@ -192,7 +192,7 @@ HTTP 500、連線中斷或逾時：不得假設成功或失敗，不得逕行沖
 
 | 接口 | 上限 |
 |---|---|
-| `/bet_rec/list`、`/jp_rec/list`、`/bet_report/list`、`/scratch_card_rec/list` | 每商戶每分鐘 10 次 |
+| `/bet_rec/list`、`/jp_rec/list`、`/bet_report/list`、`/scratch_card_rec/list`、`/tournament_rec/list` | 每商戶每分鐘 10 次 |
 | 其餘接口 | 不限流 |
 
 超出為 `TOO_MANY_REQUESTS`。
@@ -204,7 +204,7 @@ HTTP 500、連線中斷或逾時：不得假設成功或失敗，不得逕行沖
 | 注單（`/bet_rec/list`、`/bet_rec/query`） | 60 天。逾期之注單已移除：`/bet_rec/list` 回空清單，`/bet_rec/query` 該列回 `BET_NOT_FOUND` |
 | 彙總資料（`/bet_report/list`） | 60 天。更早的區間回空清單（`code` 為 `OK`、`row_count` 為 0） |
 | 轉帳（`/transfer/list`） | 60 天 |
-| JP（`/jp_rec/list`）、刮刮卡（`/scratch_card_rec/list`）、贈送旋轉紀錄（`/free_round/list`） | 無固定上限，目前不自動清除 |
+| JP（`/jp_rec/list`）、刮刮卡（`/scratch_card_rec/list`）、錦標賽（`/tournament_rec/list`）、贈送旋轉紀錄（`/free_round/list`） | 無固定上限，目前不自動清除 |
 | 商戶端 `sn` 去重紀錄 | 至少 90 天 |
 | 贈送旋轉未指定 `expire_at` | 自發放起 30 日 |
 

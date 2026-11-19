@@ -81,7 +81,7 @@ description: 平台对商户的回调。超时 15 秒。
 | `game_code` | `sn` 形式 | 前置 `/player/bet` | 对账方式 |
 |---|---|---|---|
 | `/game/list` 的 `code` | 注单单号 | 有；赠送旋转无 | `/bet_rec/query` |
-| [`TOURNAMENT`](/zh-CN/enums#game-code) | `TOUR_{赛事id}_{名次}_{会员id}` | 无 | 无查询接口，以商户账本为准 |
+| [`TOURNAMENT`](/zh-CN/enums#game-code) | `TOUR_{赛事id}_{名次}_{会员id}` | 无 | [`/tournament_rec/list`](/zh-CN/records) |
 | [`SCRATCH_CARD`](/zh-CN/enums#game-code) | `SC_{票券id}` | 无 | [`/scratch_card_rec/list`](/zh-CN/records) |
 
 <Card title="请求（解密后）" icon="arrow-down-to-bracket">

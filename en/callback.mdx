@@ -81,7 +81,7 @@ Credit. `game_code` comes from three sources:
 | `game_code` | `sn` shape | Preceding `/player/bet` | Reconcile with |
 |---|---|---|---|
 | A `/game/list` `code` | Bet id | Yes; none for granted spins | `/bet_rec/query` |
-| [`TOURNAMENT`](/en/enums#game-code) | `TOUR_{tournament}_{rank}_{member}` | No | No query endpoint. The merchant ledger is authoritative |
+| [`TOURNAMENT`](/en/enums#game-code) | `TOUR_{tournament}_{rank}_{member}` | No | [`/tournament_rec/list`](/en/records) |
 | [`SCRATCH_CARD`](/en/enums#game-code) | `SC_{ticket}` | No | [`/scratch_card_rec/list`](/en/records) |
 
 <Card title="Request (after decrypt)" icon="arrow-down-to-bracket">

@@ -95,6 +95,15 @@ description: 商戶 API 封閉字串。
 | `CLAIMED` | 已領未刮 |
 | `SCRATCHED` | 已刮 |
 
+## 錦標賽發放狀態 `payout_status` {#tournament-payout-status}
+
+| 代碼 | 說明 |
+|---|---|
+| `PAID` | 已發放。轉帳錢包已加入餘額；單錢包為 `/player/win` 已成功 |
+| `PENDING` | 待補送。單錢包 `/player/win` 未成功，由平台補送 |
+| `MANUAL` | 已由平台與商戶另行處理 |
+| `""` | 該賽事結算時尚無發放狀態 |
+
 ## 免費遊戲 `free_game_type` {#free-game-type}
 
 | 代碼 | 說明 |

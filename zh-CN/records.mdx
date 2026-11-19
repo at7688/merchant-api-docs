@@ -1,6 +1,6 @@
 ---
 title: 游戏记录
-description: 注单、JP、报表、刮刮卡。
+description: 注单、JP、报表、刮刮卡、锦标赛。
 ---
 
 查询接口不变更余额。`end_at` 须大于 `start_at`。`acc` 不含前缀；省略或空字符串表示不筛玩家。成功报文见 [传输协议](/zh-CN/protocol)。`agent`／`member` 同 [转账](/zh-CN/transfer) 页末。
@@ -13,6 +13,7 @@ description: 注单、JP、报表、刮刮卡。
 | `/jp_rec/list` | `created_at` |
 | `/bet_report/list` | `beted_date` 或 `settled_date`／分钟字段，值为 UTC+8（`Asia/Shanghai`）当日 00:00 的 Unix 秒 |
 | `/scratch_card_rec/list` | `updated_at`（状态变更时间） |
+| `/tournament_rec/list` | `settled_at`（结算时间） |
 | `/transfer/list` | `created_at` |
 | `/free_round/list` | `created_at` |
 
@@ -302,9 +303,45 @@ description: 注单、JP、报表、刮刮卡。
 ```
 </Card>
 
+## POST `/tournament_rec/list`
+
+<Card title="请求" icon="arrow-up-from-bracket">
+| 字段 | 必填 | 类型 | 说明 |
+|---|---|---|---|
+| `page` / `perpage` | 是 | integer | `perpage` 1–1000 |
+| `start_at` / `end_at` | 是 | integer | Unix 秒 |
+| `tournament_id` | 否 | integer | 筛选赛事 |
+| `acc` | 否 | string | 筛选玩家 |
+</Card>
+
+<Card title="响应" icon="arrow-down-to-bracket">
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `row_count` | integer | 总条数 |
+| `page_count` | integer | 总页数 |
+| `list` | array | 奖金列 |
+
+`list[]`：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `sn` | string | `TOUR_{赛事id}_{名次}_{会员id}`，与 `/player/win` 的 `sn` 相同 |
+| `tournament_id` | integer | 赛事 id |
+| `tournament_name` | string | 赛事名称 |
+| `rank` | integer | 名次 |
+| `score` | number | 分数 |
+| `prize_amount` | number | 奖金 |
+| `payout_status` | string | [锦标赛发放状态](/zh-CN/enums#tournament-payout-status) |
+| `payout_at` | integer | `PAID` 为入账时间、`MANUAL` 为结案时间，Unix 秒；其余为 0 |
+| `settled_at` | integer | 结算时间，Unix 秒 |
+| `player_acc` | string | 不含前缀 |
+| `member` | object | 玩家摘要 |
+</Card>
+
 ## 约束 {#constraints}
 
 1. `/bet_report/list` 两个 `time_unit` 母体不同，不得互相加总或对账。
 2. 赠送旋转产生的注单仍在 `/bet_rec/list`，`bet_amount` 为名义注额。本接口不另给「是否赠送」字段。
 3. 维护中游戏仍出现于 `/game/list`，登录时才返回 `GAME_MAINTAIN`。
 4. `slot_bet_detail` 的金额字段为明细，相加不一定等于 `win_amount`。入账与对账以 `win_amount` 为准。
+5. `/tournament_rec/list` 只列有奖金的名次，且只含本商户的玩家。

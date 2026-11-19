@@ -95,6 +95,15 @@ Other values: `/game/list` `code`. The two above are not in `/game/list`.
 | `CLAIMED` | Claimed, not scratched |
 | `SCRATCHED` | Scratched |
 
+## Tournament payout `payout_status` {#tournament-payout-status}
+
+| Code | Meaning |
+|---|---|
+| `PAID` | Paid. Transfer wallet: added to the balance; seamless wallet: `/player/win` succeeded |
+| `PENDING` | Awaiting resend. Seamless wallet `/player/win` did not succeed; the platform resends it |
+| `MANUAL` | Settled separately between the platform and the merchant |
+| `""` | No payout status was recorded when the tournament settled |
+
 ## Free-game `free_game_type` {#free-game-type}
 
 | Code | Meaning |

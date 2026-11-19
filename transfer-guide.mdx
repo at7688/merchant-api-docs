@@ -14,6 +14,6 @@ description: 轉帳錢包對接順序。
 3. `POST /player/add` 建立玩家。`acc` 不含代理前綴。
 4. `POST /transfer/add` 入金。同一 `sn` 重送回首次結果、餘額不變（[G1](/protocol#g1)）。HTTP 500＝結果未決，非失敗：以原 `sn` 呼叫 `/transfer/check`，查得即已入帳、回 `TRANSFER_NOT_FOUND` 才可換新 `sn`（[G3](/protocol#g3)）。
 5. `POST /player/login` 取得大廳或遊戲 URL。
-6. 對帳：`/transfer/check`、`/transfer/list`、`/bet_rec/*`。
+6. 對帳：`/transfer/check`、`/transfer/list`、`/bet_rec/*`；錦標賽獎金用 `/tournament_rec/list`。
 
 後續接口：[玩家](/player)、[轉帳](/transfer)、[紀錄](/records)、[贈送旋轉](/free-round)。

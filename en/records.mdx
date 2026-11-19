@@ -1,6 +1,6 @@
 ---
 title: Records
-description: Bets, JP, reports, scratch cards.
+description: Bets, JP, reports, scratch cards, tournaments.
 ---
 
 Query endpoints do not change balances. `end_at` must be greater than `start_at`. `acc` carries no prefix; omitted or empty means no player filter. Success envelope: [Protocol](/en/protocol). `agent` / `member`: end of [Transfers](/en/transfer).
@@ -13,6 +13,7 @@ Time column that `start_at` / `end_at` map to, per endpoint:
 | `/jp_rec/list` | `created_at` |
 | `/bet_report/list` | `beted_date` or `settled_date` / minute column, Unix seconds at UTC+8 (`Asia/Shanghai`) 00:00 |
 | `/scratch_card_rec/list` | `updated_at` (status change time) |
+| `/tournament_rec/list` | `settled_at` (settlement time) |
 | `/transfer/list` | `created_at` |
 | `/free_round/list` | `created_at` |
 
@@ -302,9 +303,45 @@ Fields as `/bet_rec/detail`.
 ```
 </Card>
 
+## POST `/tournament_rec/list`
+
+<Card title="Request" icon="arrow-up-from-bracket">
+| Field | Required | Type | Description |
+|---|---|---|---|
+| `page` / `perpage` | yes | integer | `perpage` 1–1000 |
+| `start_at` / `end_at` | yes | integer | Unix seconds |
+| `tournament_id` | no | integer | Filter by tournament |
+| `acc` | no | string | Filter by player |
+</Card>
+
+<Card title="Response" icon="arrow-down-to-bracket">
+| Field | Type | Description |
+|---|---|---|
+| `row_count` | integer | Total rows |
+| `page_count` | integer | Total pages |
+| `list` | array | Prize rows |
+
+`list[]`:
+
+| Field | Type | Description |
+|---|---|---|
+| `sn` | string | `TOUR_{tournament}_{rank}_{member}`, the same `sn` as in `/player/win` |
+| `tournament_id` | integer | Tournament id |
+| `tournament_name` | string | Tournament name |
+| `rank` | integer | Rank |
+| `score` | number | Score |
+| `prize_amount` | number | Prize amount |
+| `payout_status` | string | [Tournament payout status](/en/enums#tournament-payout-status) |
+| `payout_at` | integer | Credit time for `PAID`, close time for `MANUAL`, Unix seconds; 0 otherwise |
+| `settled_at` | integer | Settlement time, Unix seconds |
+| `player_acc` | string | Unprefixed |
+| `member` | object | Player profile |
+</Card>
+
 ## Constraints {#constraints}
 
 1. The two `time_unit` populations of `/bet_report/list` differ. They must not be summed or reconciled against each other.
 2. Bets produced by granted spins still appear in `/bet_rec/list`, with `bet_amount` as the nominal stake. This endpoint carries no separate grant flag.
 3. Games under maintenance still appear in `/game/list`. Login returns `GAME_MAINTAIN`.
 4. The amount fields in `slot_bet_detail` are a breakdown; their sum does not necessarily equal `win_amount`. `win_amount` is authoritative for crediting and reconciliation.
+5. `/tournament_rec/list` lists only ranks with a prize, and only your own players.
