@@ -345,4 +345,4 @@ description: 注單、JP、報表、刮刮卡、錦標賽。
 3. 維護中遊戲仍出現於 `/game/list`，登入時才回 `GAME_MAINTAIN`。
 4. `slot_bet_detail` 之金額欄位為明細，相加不一定等於 `win_amount`。入帳與對帳以 `win_amount` 為準。
 5. `/tournament_rec/list` 只列有獎金之名次，且只含本商戶的玩家。
-6. `/tournament_rec/list` 的 `payout_status`／`payout_at` 可能在結算後變更（`PENDING` → `PAID` 或 `MANUAL`），`settled_at` 不變。若有 `PENDING` 列，須以原時間區間或 `tournament_id` 重新查詢取得最新狀態。
+6. `/tournament_rec/list` 的 `payout_status`／`payout_at` 可能在結算後變更（`PENDING` → `PAID` 或 `MANUAL`），`settled_at` 不變。若有 `PENDING` 列，須以涵蓋該列 `settled_at` 的時間區間重新查詢（可加 `tournament_id` 縮小範圍）以取得最新狀態。

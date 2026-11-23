@@ -345,4 +345,4 @@ Fields as `/bet_rec/detail`.
 3. Games under maintenance still appear in `/game/list`. Login returns `GAME_MAINTAIN`.
 4. The amount fields in `slot_bet_detail` are a breakdown; their sum does not necessarily equal `win_amount`. `win_amount` is authoritative for crediting and reconciliation.
 5. `/tournament_rec/list` lists only ranks with a prize, and only your own players.
-6. `payout_status` / `payout_at` in `/tournament_rec/list` can change after settlement (`PENDING` → `PAID` or `MANUAL`) while `settled_at` stays the same. If any row is `PENDING`, query again with the original time range or with `tournament_id` to get the latest status.
+6. `payout_status` / `payout_at` in `/tournament_rec/list` can change after settlement (`PENDING` → `PAID` or `MANUAL`) while `settled_at` stays the same. If any row is `PENDING`, query again with a time range that covers that row's `settled_at` (optionally with `tournament_id`) to get the latest status.
