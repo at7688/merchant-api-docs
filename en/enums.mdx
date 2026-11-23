@@ -102,7 +102,7 @@ Other values: `/game/list` `code`. The two above are not in `/game/list`.
 | `PAID` | Paid. Transfer wallet: added to the balance; seamless wallet: `/player/win` succeeded |
 | `PENDING` | Awaiting resend. Seamless wallet `/player/win` did not succeed; the platform resends it |
 | `MANUAL` | Settled separately between the platform and the merchant |
-| `""` | No payout status was recorded when the tournament settled |
+| `""` | Tournament settled before this field existed; the platform did not record the payout result. `prize_amount` is the prize configured for that rank. Whether it was credited is determined by that `sn` in your own ledger. **Do not pay it again based on this row** |
 
 ## Free-game `free_game_type` {#free-game-type}
 
