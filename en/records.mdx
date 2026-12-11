@@ -24,7 +24,7 @@ Recommended window per query, per endpoint:
 | `/bet_rec/list`, `/jp_rec/list`, `/scratch_card_rec/list`, `/tournament_rec/list` | ≤ 10 minutes |
 | `/bet_report/list` | ≤ 1 day when `report_unit` is `min`; no limit when `day` |
 
-Split a longer period into consecutive windows: the next `start_at` is the previous `end_at` + 1 (both ends inclusive). When a window exceeds `perpage`, page through it with the same `start_at` / `end_at` and increasing `page`.
+`start_at` and `end_at` are both inclusive.
 
 Rate limits: [G4](/en/protocol#g4). Retention: [G5](/en/protocol#g5).
 
