@@ -50,6 +50,14 @@ description: 注单、JP、报表、刮刮卡、锦标赛。
 | `name` | object | 多语言名称，键为 [语系](/zh-CN/enums#lang) |
 | `game_category_code` | string | [游戏类别](/zh-CN/enums#game-category) |
 | `game_type_code` | string | 类型代码 |
+| `img` | object | 游戏图片网址，键为 [语系](/zh-CN/enums#lang)；无图的语系不列 |
+
+`img.<语系>`：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `lg` | string | 大图（桌面）网址；无图为空字符串 |
+| `sm` | string | 小图（移动设备）网址；无图为空字符串 |
 </Card>
 
 ## POST `/bet_rec/list`

@@ -50,6 +50,14 @@ description: 注單、JP、報表、刮刮卡、錦標賽。
 | `name` | object | 多語系名稱，鍵為 [語系](/enums#lang) |
 | `game_category_code` | string | [遊戲類別](/enums#game-category) |
 | `game_type_code` | string | 類型代碼 |
+| `img` | object | 遊戲圖片網址，鍵為 [語系](/enums#lang)；無圖的語系不列 |
+
+`img.<語系>`：
+
+| 欄位 | 型別 | 說明 |
+|---|---|---|
+| `lg` | string | 大圖（桌面）網址；無圖為空字串 |
+| `sm` | string | 小圖（行動裝置）網址；無圖為空字串 |
 </Card>
 
 ## POST `/bet_rec/list`

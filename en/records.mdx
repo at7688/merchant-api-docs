@@ -50,6 +50,14 @@ The inner body may be `{}`.
 | `name` | object | Localized names, keyed by [language](/en/enums#lang) |
 | `game_category_code` | string | [Game category](/en/enums#game-category) |
 | `game_type_code` | string | Type code |
+| `img` | object | Game image URLs, keyed by [language](/en/enums#lang); languages without images are omitted |
+
+`img.<language>`:
+
+| Field | Type | Description |
+|---|---|---|
+| `lg` | string | Large (desktop) image URL; empty string if none |
+| `sm` | string | Small (mobile) image URL; empty string if none |
 </Card>
 
 ## POST `/bet_rec/list`
