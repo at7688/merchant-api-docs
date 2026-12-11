@@ -17,6 +17,15 @@ description: 注单、JP、报表、刮刮卡、锦标赛。
 | `/transfer/list` | `created_at` |
 | `/free_round/list` | `created_at` |
 
+各接口建议的单次查询区间：
+
+| 接口 | 建议区间 |
+|---|---|
+| `/bet_rec/list`、`/jp_rec/list`、`/scratch_card_rec/list`、`/tournament_rec/list` | ≤ 10 分钟 |
+| `/bet_report/list` | `report_unit` 为 `min` 时 ≤ 1 天；为 `day` 时不限 |
+
+较长期间依次切段：下一段 `start_at` 为上一段 `end_at` + 1（区间两端皆含）；单段超过 `perpage` 时以同一组 `start_at`／`end_at` 递增 `page` 取完。
+
 速率限制见 [G4](/zh-CN/protocol#g4)，保留期限见 [G5](/zh-CN/protocol#g5)。
 
 ## POST `/game/list`
