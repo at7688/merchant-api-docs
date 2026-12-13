@@ -13,6 +13,7 @@ Seamless wallet only. The platform `POST`s to `{MerchantApiUrl}{path}`, for exam
 |---|---|
 | `MerchantApiUrl` | Set by the platform per `agent_acc`. Concatenated directly with the path. Must not end with `/` |
 | Request body | `data` only. No `agent_acc` |
+| Request fields | The platform may add fields. The merchant should ignore fields it does not recognise |
 | Encryption | Uses the ApiKey of the player's `agent_acc`, same layout as the merchant API. See [Protocol](/en/protocol) |
 | Multiple `agent_acc` | The same player account (without the prefix) may exist under different `agent_acc`. Each `agent_acc` should be configured with a different `MerchantApiUrl` |
 | `Content-Type` | `application/json` |
@@ -95,6 +96,8 @@ Credit. `game_code` comes from three sources:
 | `amount` | number | Credit amount, ≥ 0 (including no win). For an ordinary bet, the total of all winnings in the round, JP prizes and free-game winnings (triggered in-round or bought) included |
 | `beted_at` | integer | Bet time, Unix seconds |
 | `settled_at` | integer | Settlement time, Unix seconds |
+| `jp_win_amount` | number | Optional. JP prize within `amount`, included in `amount`. 0 when there is no JP; 0 for `TOURNAMENT` and `SCRATCH_CARD` |
+| `valid_amount` | number | Optional. Valid stake of the bet, the same as `valid_amount` in [`/bet_rec/list`](/en/records) after settlement. 0 for `TOURNAMENT` and `SCRATCH_CARD` |
 </Card>
 
 <Card title="Response" icon="arrow-up-from-bracket">

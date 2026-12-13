@@ -13,6 +13,7 @@ description: 平台对商户的回调。超时 15 秒。
 |---|---|
 | `MerchantApiUrl` | 以 `agent_acc` 为单位，由平台设置。与路径直接拼接，不得以 `/` 结尾 |
 | 请求报文 | 仅 `data`，无 `agent_acc` |
+| 请求字段 | 平台可能新增字段。商户应忽略不认识的字段 |
 | 加解密 | 使用玩家所属 `agent_acc` 的 ApiKey，排列同商户 API，见 [传输协议](/zh-CN/protocol) |
 | 多个 `agent_acc` | 不同 `agent_acc` 下可能有相同的玩家账号（不含前缀）。各 `agent_acc` 应设置不同的 `MerchantApiUrl` |
 | `Content-Type` | `application/json` |
@@ -95,6 +96,8 @@ description: 平台对商户的回调。超时 15 秒。
 | `amount` | number | 增加额，≥ 0（含未中奖）。一般注单为该局所有赢分合计，已含 JP 奖金及免费游戏（局内触发或购买）赢分 |
 | `beted_at` | integer | 下注时间，Unix 秒 |
 | `settled_at` | integer | 结算时间，Unix 秒 |
+| `jp_win_amount` | number | 选填。`amount` 中的 JP 奖金，已含在 `amount` 内。无 JP 时为 0；`TOURNAMENT`、`SCRATCH_CARD` 为 0 |
+| `valid_amount` | number | 选填。该注单的有效投注，同结算后 [`/bet_rec/list`](/zh-CN/records) 的 `valid_amount`。`TOURNAMENT`、`SCRATCH_CARD` 为 0 |
 </Card>
 
 <Card title="响应" icon="arrow-up-from-bracket">

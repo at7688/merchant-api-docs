@@ -13,6 +13,7 @@ description: 平台對商戶之回調。逾時 15 秒。
 |---|---|
 | `MerchantApiUrl` | 以 `agent_acc` 為單位，由平台設定。與路徑直接串接，不得以 `/` 結尾 |
 | 請求本文 | 僅 `data`，無 `agent_acc` |
+| 請求欄位 | 平台可能新增欄位。商戶應忽略不認得之欄位 |
 | 加解密 | 使用玩家所屬 `agent_acc` 之 ApiKey，排列同商戶 API，見 [傳輸協議](/protocol) |
 | 多個 `agent_acc` | 不同 `agent_acc` 下可能有相同之玩家帳號（不含前綴）。各 `agent_acc` 應設定不同之 `MerchantApiUrl` |
 | `Content-Type` | `application/json` |
@@ -95,6 +96,8 @@ description: 平台對商戶之回調。逾時 15 秒。
 | `amount` | number | 增加額，≥ 0（含未中獎）。一般注單為該局所有贏分合計，已含 JP 獎金及免費遊戲（局內觸發或購買）贏分 |
 | `beted_at` | integer | 下注時間，Unix 秒 |
 | `settled_at` | integer | 結算時間，Unix 秒 |
+| `jp_win_amount` | number | 選填。`amount` 中之 JP 獎金，已含在 `amount` 內。無 JP 時為 0；`TOURNAMENT`、`SCRATCH_CARD` 為 0 |
+| `valid_amount` | number | 選填。該注單之有效投注，同結算後 [`/bet_rec/list`](/records) 之 `valid_amount`。`TOURNAMENT`、`SCRATCH_CARD` 為 0 |
 </Card>
 
 <Card title="回應" icon="arrow-up-from-bracket">
