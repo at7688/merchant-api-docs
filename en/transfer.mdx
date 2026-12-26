@@ -87,7 +87,7 @@ Debit: `"amount": -50`.
 
 | code | Definition | Handling |
 |---|---|---|
-| `TRANSFER_NOT_FOUND` | No such transfer | After an HTTP 500, requery after an interval; if still absent, a new `sn` may be used |
+| `TRANSFER_NOT_FOUND` | No such transfer. While `/transfer/add` is undetermined, this does not mean it was not posted | Resend `/transfer/add` with the original `sn`. See [G3](/en/protocol#g3) |
 | `ACC_NOT_FOUND` | The `acc` used for the query matches no player | Requery with the `acc` of the original `/transfer/add` |
 </Card>
 
@@ -137,4 +137,4 @@ Debit: `"amount": -50`.
 ## Constraints {#constraints}
 
 1. `ACC_NOT_FOUND` from `/transfer/check` means the query was invalid. It does not mean the transfer was not posted.
-2. After an HTTP 500 from `/transfer/add`, verify with the original `sn`. See [G3](/en/protocol#g3).
+2. After an HTTP 500, a dropped connection or a timeout from `/transfer/add`, resend with the original `sn`. See [G3](/en/protocol#g3).

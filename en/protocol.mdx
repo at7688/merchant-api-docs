@@ -138,9 +138,9 @@ Platform API (`/transfer/add`, `/free_round/add`):
 | Item | Rule |
 |---|---|
 | Key | `sn` |
-| First receipt | Executed, and the result persisted |
-| Duplicate, first attempt succeeded | The first result is returned; the balance does not change |
-| Duplicate, first attempt rejected | The first error `code` is returned |
+| First receipt | Executed. A record is kept only on success |
+| Duplicate, first attempt succeeded | Not executed again; the balance does not change. `/transfer/add` returns `TRANSFER_SN_EXIST` with `data` set to `null`; `/free_round/add` returns `OK` with `existed` set to `true` |
+| Duplicate, first attempt rejected | Treated as a new request and executed again |
 
 Seamless-wallet callbacks (`/player/bet`, `/player/win`, `/player/refund`):
 
@@ -182,7 +182,7 @@ HTTP 500, a dropped connection or a timeout: success or failure must not be assu
 
 | Context | Rule |
 |---|---|
-| `/transfer/add` | Call `/transfer/check` with the original `sn`. A row means it is posted; a new `sn` is allowed only after `TRANSFER_NOT_FOUND` |
+| `/transfer/add` | Resend with the original `sn` and parameters until a definite result is returned. `OK` or `TRANSFER_SN_EXIST` means posted; `BALANCE_INSUFFICIENT` or `ACC_NOT_FOUND` means not posted. `TRANSFER_NOT_FOUND` from `/transfer/check` does not mean the transfer was not posted; it must not be used to replace the `sn` or to refund |
 | Seamless | The merchant ledger for that `sn` is authoritative, reconciled with `/bet_rec/query` |
 | Other endpoints | Retries may reuse the original parameters |
 

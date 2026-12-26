@@ -87,7 +87,7 @@ description: 转账钱包上分与下分。
 
 | code | 说明 | 处理 |
 |---|---|---|
-| `TRANSFER_NOT_FOUND` | 无此转账 | 前次为 HTTP 500 时，间隔后再查；仍无则可使用新 `sn` |
+| `TRANSFER_NOT_FOUND` | 查无此转账。`/transfer/add` 结果未决时，不表示未入账 | 以原 `sn` 重送 `/transfer/add`，见 [G3](/zh-CN/protocol#g3) |
 | `ACC_NOT_FOUND` | 查询用的 `acc` 对不到玩家 | 以原 `/transfer/add` 的 `acc` 重查 |
 </Card>
 
@@ -137,4 +137,4 @@ description: 转账钱包上分与下分。
 ## 约束 {#constraints}
 
 1. `/transfer/check` 返回 `ACC_NOT_FOUND` 表示该次查询无效，不表示未入账。
-2. `/transfer/add` 返回 HTTP 500 后，须以原 `sn` 查证，见 [G3](/zh-CN/protocol#g3)。
+2. `/transfer/add` 返回 HTTP 500、连接中断或超时，须以原 `sn` 重送，见 [G3](/zh-CN/protocol#g3)。

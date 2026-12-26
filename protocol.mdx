@@ -138,9 +138,9 @@ def encrypt(plain: str, key_hex: str) -> str:
 | 項目 | 規定 |
 |---|---|
 | 鍵 | `sn` |
-| 首次收到 | 執行並持久化結果 |
-| 重複且首次成功 | 回傳首次結果，餘額不變 |
-| 重複且首次拒絕 | 回傳首次錯誤 `code` |
+| 首次收到 | 執行。成功才留存紀錄 |
+| 重複且首次成功 | 不再執行，餘額不變。`/transfer/add` 回 `TRANSFER_SN_EXIST`，`data` 為 `null`；`/free_round/add` 回 `OK`，`existed` 為 `true` |
+| 重複且首次拒絕 | 視為新請求，重新執行 |
 
 單錢包回調（`/player/bet`、`/player/win`、`/player/refund`）：
 
@@ -182,7 +182,7 @@ HTTP 500、連線中斷或逾時：不得假設成功或失敗，不得逕行沖
 
 | 場景 | 規定 |
 |---|---|
-| `/transfer/add` | 以原 `sn` 呼叫 `/transfer/check`。查得紀錄即已入帳；回 `TRANSFER_NOT_FOUND` 後方可使用新 `sn` |
+| `/transfer/add` | 以原 `sn`、原參數重送，至回明確結果為止。`OK`、`TRANSFER_SN_EXIST` 為已入帳；`BALANCE_INSUFFICIENT`、`ACC_NOT_FOUND` 為未入帳。`/transfer/check` 回 `TRANSFER_NOT_FOUND` 不表示未入帳，不得據以更換 `sn` 或退款 |
 | 單錢包 | 以商戶帳本該 `sn` 為準，並以 `/bet_rec/query` 核對 |
 | 其餘接口 | 重試得使用原參數 |
 

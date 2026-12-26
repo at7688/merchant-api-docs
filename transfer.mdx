@@ -87,7 +87,7 @@ description: 轉帳錢包入金與出金。
 
 | code | 說明 | 後續 |
 |---|---|---|
-| `TRANSFER_NOT_FOUND` | 無此轉帳 | 前次為 HTTP 500 時，間隔後再查；仍無則可使用新 `sn` |
+| `TRANSFER_NOT_FOUND` | 查無此轉帳。`/transfer/add` 結果未決時，不表示未入帳 | 以原 `sn` 重送 `/transfer/add`，見 [G3](/protocol#g3) |
 | `ACC_NOT_FOUND` | 查詢用的 `acc` 對不到玩家 | 以原 `/transfer/add` 的 `acc` 重查 |
 </Card>
 
@@ -137,4 +137,4 @@ description: 轉帳錢包入金與出金。
 ## 約束 {#constraints}
 
 1. `/transfer/check` 回 `ACC_NOT_FOUND` 表示該次查詢無效，不表示未入帳。
-2. `/transfer/add` 回 HTTP 500 後，須以原 `sn` 查證，見 [G3](/protocol#g3)。
+2. `/transfer/add` 回 HTTP 500、連線中斷或逾時，須以原 `sn` 重送，見 [G3](/protocol#g3)。
