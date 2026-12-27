@@ -22,7 +22,7 @@ description: 封套、AES-256-GCM、HTTP、code 與通則。
 | `acc` | 去首尾空白後轉小寫，再與代理帳號組成 `{agent_acc}_{acc}` |
 | `game_code` | 去空白後轉大寫。登入、贈送旋轉皆然 |
 | 時間 | Unix 秒（10 位）。帳務日界為 UTC+8（`Asia/Shanghai`）當日 00:00 |
-| 金額 | JSON number（資料庫 `DECIMAL`）。商戶送來的金額小數最多兩位；我方回調的金額小數最多四位（老虎機贏分、乘上購買倍數的扣款可能有三、四位） |
+| 金額 | JSON number。商戶送來的金額小數最多兩位；我方回應與回調的金額小數最多四位（老虎機贏分、乘上購買倍數的扣款可能有三、四位） |
 | 選填篩選 | 空字串或 0 表示不套該條件 |
 | 請求不合格 | 外層或內層 JSON 無法解析、欄位型別不對、或欄位驗證未通過，一律 `PARAM_INVALID` |
 
@@ -117,7 +117,7 @@ def encrypt(plain: str, key_hex: str) -> str:
 | `data` | object \| array \| null | 成功時之資料本體。錯誤時多為 `null`，少數錯誤帶診斷物件（見 [錯誤碼](/errors)） |
 | `trace_id` | string | 本次請求識別，對帳與缺陷報告使用 |
 
-成功與否以 `code` 為準。所有 `code`（含 `PARAM_INVALID`、`TOO_MANY_REQUESTS`）皆以 HTTP 200 回傳。
+成功與否以 `code` 為準。`INTERNAL_SERVER_ERROR` 以 HTTP 500 回傳，其餘 `code`（含 `PARAM_INVALID`、`TOO_MANY_REQUESTS`）皆以 HTTP 200 回傳。
 
 ### HTTP 狀態
 

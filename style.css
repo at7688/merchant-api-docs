@@ -26,10 +26,7 @@ pre {
 /*
  * Logo 與站名。
  *
- * 兩個 logo 檔都是平塗的單色金（light.png #B8860B 給亮底、dark.png #FCCA1E 給深底），
- * 由白色原圖重新上色而來，所以這裡不需要任何 filter。
- * 先前做成黑白並用 invert 翻色，在白底上變成「黑圖 + 暗金字」，
- * 作者回饋那個組合在華人語境像喪事的配色，已改掉。
+ * light.png 與 dark.png 是同一張圖，兩個主題都不需要 filter。
  */
 a:has(> img.nav-logo)::after {
   content: "AT Gaming";

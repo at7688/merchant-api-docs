@@ -13,13 +13,13 @@ description: 發放、取消、查詢。
 | 月額度 | 名目合計 `bet_amount × count`，日曆月以 UTC+8（`Asia/Shanghai`）月初起算。後台未設上限則不檢查 |
 | 注額 | 若指定遊戲，須落在該玩家該遊戲 `bet_min`／`bet_max` |
 
-消耗順序：同一玩家多筆未用完紀錄依發放先後（`id` 升序）。玩家進入對應遊戲並下注時，平台扣 1 次。
+消耗順序：同一玩家多筆未用完紀錄依發放先後（`id` 升序）。遊戲以贈送旋轉下注時，平台扣 1 次。一般下注照常扣款，不扣次數。
 
 | 消耗時 | 行為 |
 |---|---|
 | 轉帳錢包 | 該轉不扣平台餘額、不計 JP |
 | 單錢包 | 該轉不發 `/player/bet`；結算仍可能 `/player/win`，見 [回調約束](/callback#constraints) |
-| 買免費 | 尚有剩餘次數時平台拒絕（`BUY_FREE_NOT_AVAILABLE`，遊戲 RPC） |
+| 買免費 | 不使用贈送旋轉。照常扣款，不扣次數 |
 | 注單列表 | 仍出現於 `/bet_rec/list`，見 [遊戲紀錄約束](/records#constraints) |
 
 ## POST `/free_round/add`
@@ -34,7 +34,7 @@ description: 發放、取消、查詢。
 | `game_code` | 否 | string | 遊戲代碼，轉大寫。空＝不限遊戲 |
 | `bet_amount` | 是 | number | 名目注額，> 0 |
 | `count` | 是 | integer | 次數，1–100 |
-| `expire_at` | 是 | integer | 到期 Unix 秒；`0` 表示系統預設 |
+| `expire_at` | 否 | integer | 到期 Unix 秒；`0` 或省略表示系統預設 |
 
 ```json
 {

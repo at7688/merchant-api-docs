@@ -13,13 +13,13 @@ Grants free spins to a given player. No player debit, no JP. The success envelop
 | Monthly cap | Nominal `bet_amount × count`, calendar month counted from the month boundary in UTC+8 (`Asia/Shanghai`). No back-office cap means no check |
 | Stake | If a game is set, must lie within that player's `bet_min` / `bet_max` for that game |
 
-Consumption order: for one player, unused grants run in grant order (`id` ascending). The platform decrements one round when the player enters that game and bets.
+Consumption order: for one player, unused grants run in grant order (`id` ascending). The platform decrements one round when the game places a bet as a granted spin. An ordinary bet is debited as usual and uses no round.
 
 | On consumption | Behavior |
 |---|---|
 | Transfer wallet | That round takes no platform debit and no JP |
 | Seamless | That round sends no `/player/bet`; settlement may still send `/player/win`, see [Callback constraints](/en/callback#constraints) |
-| Buy free | The platform rejects it while rounds remain (`BUY_FREE_NOT_AVAILABLE`, game RPC) |
+| Buy free | Does not use granted spins. Debited as usual; no round is used |
 | Bet list | The round still appears in `/bet_rec/list`, see [Record constraints](/en/records#constraints) |
 
 ## POST `/free_round/add`
@@ -34,7 +34,7 @@ Not open yet; the opening date will be announced separately. `/free_round/cancel
 | `game_code` | no | string | Game code, uppercased. Empty = any game |
 | `bet_amount` | yes | number | Nominal stake, > 0 |
 | `count` | yes | integer | Rounds, 1–100 |
-| `expire_at` | yes | integer | Expiry Unix seconds; `0` = system default |
+| `expire_at` | no | integer | Expiry Unix seconds; `0` or omitted = system default |
 
 ```json
 {

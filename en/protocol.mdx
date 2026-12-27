@@ -22,7 +22,7 @@ description: Envelope, AES-256-GCM, HTTP, code, and the general rules.
 | `acc` | Trimmed, lowercased, then combined with the agent account as `{agent_acc}_{acc}` |
 | `game_code` | Trimmed and uppercased. Applies to login and granted spins |
 | Time | Unix seconds (10 digits). The accounting day cut is UTC+8 (`Asia/Shanghai`) 00:00 |
-| Amounts | JSON number (database `DECIMAL`). Amounts you send: up to 2 decimal places. Amounts in our callbacks: up to 4 decimal places (slot wins, and debits multiplied by a buy multiplier, can have 3 or 4) |
+| Amounts | JSON number. Amounts you send: up to 2 decimal places. Amounts in our responses and callbacks: up to 4 decimal places (slot wins, and debits multiplied by a buy multiplier, can have 3 or 4) |
 | Optional filters | Empty string or 0 means the condition is not applied |
 | Malformed request | Outer or inner JSON unparseable, wrong field type, or failed validation — all return `PARAM_INVALID` |
 
@@ -117,7 +117,7 @@ Every endpoint returns this envelope on success. The `data` fields are on each e
 | `data` | object \| array \| null | Payload on success. Usually `null` on error; a few errors carry a diagnostic object (see [error codes](/en/errors)) |
 | `trace_id` | string | Request id, used for reconciliation and incident reports |
 
-The outcome is `code`. Every `code`, `PARAM_INVALID` and `TOO_MANY_REQUESTS` included, is returned with HTTP 200.
+The outcome is `code`. `INTERNAL_SERVER_ERROR` is returned with HTTP 500; every other `code`, `PARAM_INVALID` and `TOO_MANY_REQUESTS` included, is returned with HTTP 200.
 
 ### HTTP status
 

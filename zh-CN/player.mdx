@@ -108,7 +108,7 @@ description: 创建、余额、登录、登出。
 |---|---|---|
 | `url` | string | 大厅或游戏完整 URL |
 
-查库时 `game_code` 转大写，返回路径为小写：
+`game_code` 比对前转大写，返回路径为小写：
 
 | `game_code` | `url` 形状 |
 |---|---|
@@ -153,6 +153,10 @@ description: 创建、余额、登录、登出。
 ```json
 { "code": "OK", "data": { "count": 1 } }
 ```
+
+| code | 说明 |
+|---|---|
+| `ACC_NOT_FOUND` | 玩家不存在 |
 </Card>
 
 ## 约束 {#constraints}

@@ -108,7 +108,7 @@ description: 建立、餘額、登入、登出。
 |---|---|---|
 | `url` | string | 大廳或遊戲完整 URL |
 
-查庫時 `game_code` 轉大寫，回傳路徑為小寫：
+`game_code` 比對前轉大寫，回傳路徑為小寫：
 
 | `game_code` | `url` 形狀 |
 |---|---|
@@ -153,6 +153,10 @@ description: 建立、餘額、登入、登出。
 ```json
 { "code": "OK", "data": { "count": 1 } }
 ```
+
+| code | 說明 |
+|---|---|
+| `ACC_NOT_FOUND` | 玩家不存在 |
 </Card>
 
 ## 約束 {#constraints}

@@ -40,7 +40,7 @@ The response is **plain JSON — no decryption**. On success:
 }
 ```
 
-Read success from `code` (`OK` on success); every `code` returns over HTTP 200. Field details: [Protocol](/en/protocol).
+Read success from `code` (`OK` on success); `INTERNAL_SERVER_ERROR` returns over HTTP 500, every other `code` over HTTP 200. Field details: [Protocol](/en/protocol).
 
 ## Next
 

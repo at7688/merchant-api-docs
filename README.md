@@ -7,8 +7,6 @@ Mintlify source for the public merchant API docs (transfer wallet + seamless wal
 
 Mintlify is connected; pushes to `main` deploy automatically.
 
-Do not paste Mintlify API keys into chat.
-
 ## Local preview
 
 ```bash
